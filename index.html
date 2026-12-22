@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerFit Gym</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background:#111;
+  color:white;
+}
+header {
+  background:#080808;
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo { color:#ff4b2b; font-size:28px; font-weight:bold; }
+nav a {
+  color:white; text-decoration:none;
+  margin-left:20px;
+}
+.hero {
+  min-height:85vh;
+  display:flex;
+  align-items:center;
+  padding:50px 8%;
+  background:linear-gradient(90deg,#000c,#0005),
+  url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600')
+  center/cover;
+}
+.hero h1 { font-size:55px; max-width:650px; }
+.hero span { color:#ff4b2b; }
+.hero p { margin:20px 0; font-size:18px; }
+.btn {
+  display:inline-block;
+  background:#ff4b2b;
+  color:white;
+  padding:14px 25px;
+  text-decoration:none;
+  border-radius:5px;
+}
+section { padding:65px 8%; text-align:center; }
+h2 { font-size:35px; margin-bottom:30px; }
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card {
+  background:#222;
+  padding:30px 20px;
+  border-radius:10px;
+}
+.card h3 { color:#ff4b2b; margin-bottom:15px; }
+.card p { line-height:1.8; }
+.price { font-size:28px; margin:20px; }
+.contact { background:#222; }
+footer { background:#080808; text-align:center; padding:20px; }
+@media(max-width:600px) {
+  header { flex-direction:column; gap:15px; }
+  nav a { margin:8px; }
+  .hero h1 { font-size:38px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">POWERFIT</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#plans">Plans</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <div>
+    <h1>BUILD YOUR <span>BODY</span><br>BUILD YOUR FUTURE</h1>
+    <p>Train hard. Stay strong. Achieve your fitness goals.</p>
+    <a href="#plans" class="btn">Join Our Gym</a>
+  </div>
+</div>
+
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Weight Training</h3>
+      <p>Build strength and muscle with professional equipment.</p>
+    </div>
+    <div class="card">
+      <h3>Cardio</h3>
+      <p>Improve stamina and overall fitness.</p>
+    </div>
+    <div class="card">
+      <h3>Personal Training</h3>
+      <p>Get expert guidance from professional trainers.</p>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <h2>Membership Plans</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Basic</h3>
+      <div class="price">AED 99</div>
+      <p>Gym Access</p>
+      <p>Basic Equipment</p>
+      <br><a href="#contact" class="btn">Join Now</a>
+    </div>
+    <div class="card">
+      <h3>Premium</h3>
+      <div class="price">AED 199</div>
+      <p>Full Gym Access</p>
+      <p>Personal Trainer</p>
+      <br><a href="#contact" class="btn">Join Now</a>
+    </div>
+    <div class="card">
+      <h3>VIP</h3>
+      <div class="price">AED 299</div>
+      <p>All Premium Features</p>
+      <p>Personal Training</p>
+      <br><a href="#contact" class="btn">Join Now</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
+  <p>Ready to start your fitness journey?</p>
+  <p>Email: info@powerfit.com</p>
+  <p>Phone: +971 50 000 0000</p>
+</section>
+
+<footer>
+  <p>© 2026 PowerFit Gym. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
