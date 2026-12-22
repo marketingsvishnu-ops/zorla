@@ -1,148 +1,455 @@
-
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PowerFit Gym</title>
+<title>Demo</title>
+
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body {
-  font-family: Arial, sans-serif;
-  background:#111;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#0f1020;
   color:white;
 }
-header {
-  background:#080808;
-  padding:20px 8%;
+
+.container{
+  display:flex;
+  flex-direction:row-reverse;
+  min-height:100vh;
+}
+
+.demo{
+  width:70%;
+  background:#111;
+  position:relative;
+}
+
+iframe{
+  width:100%;
+  height:100vh;
+  border:none;
+}
+
+.right{
+  width:30%;
+  padding:30px 22px;
+  background:linear-gradient(180deg,#181a35,#0b0c18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-y:auto;
+}
+
+.box{
+  width:100%;
+  background:rgba(10,10,10,.88);
+  border:1px solid #d4af37;
+  border-radius:22px;
+  padding:26px 20px;
+  text-align:center;
+  box-shadow:0 0 35px rgba(212,175,55,.28);
+}
+
+.badge{
+  display:inline-block;
+  background:#d4af37;
+  color:#111;
+  padding:8px 18px;
+  border-radius:30px;
+  font-weight:800;
+  margin-bottom:16px;
+}
+
+h1{
+  font-size:34px;
+  color:#ffd86b;
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+
+.sub{
+  font-size:17px;
+  line-height:1.5;
+  margin-bottom:22px;
+  color:#eee;
+}
+
+.features{
+  display:grid;
+  gap:12px;
+  margin:22px 0;
+}
+
+.feature{
+  background:linear-gradient(90deg,#1b1b1b,#2b2208);
+  border:1px solid rgba(212,175,55,.55);
+  padding:14px;
+  border-radius:14px;
+  font-size:17px;
+  font-weight:700;
+}
+
+.feature span{
+  color:#ffd86b;
+}
+
+/* Signup Button */
+.signup-btn{
+  display:inline-block;
+  margin-top:8px;
+  padding:9px 16px;
+  background:#25D366;
+  color:#fff;
+  text-decoration:none;
+  border-radius:9px;
+  font-size:15px;
+  font-weight:800;
+  border:1px solid #1ebe5d;
+  transition:.3s;
+}
+
+.signup-btn:hover{
+  background:#1ebe5d;
+  transform:scale(1.03);
+}
+
+.website-row{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:10px;
+  margin-top:16px;
+  font-size:14px;
+  font-weight:bold;
 }
-.logo { color:#ff4b2b; font-size:28px; font-weight:bold; }
-nav a {
-  color:white; text-decoration:none;
-  margin-left:20px;
-}
-.hero {
-  min-height:85vh;
-  display:flex;
-  align-items:center;
-  padding:50px 8%;
-  background:linear-gradient(90deg,#000c,#0005),
-  url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600')
-  center/cover;
-}
-.hero h1 { font-size:55px; max-width:650px; }
-.hero span { color:#ff4b2b; }
-.hero p { margin:20px 0; font-size:18px; }
-.btn {
-  display:inline-block;
-  background:#ff4b2b;
-  color:white;
-  padding:14px 25px;
+
+.website-row a{
   text-decoration:none;
-  border-radius:5px;
 }
-section { padding:65px 8%; text-align:center; }
-h2 { font-size:35px; margin-bottom:30px; }
-.cards {
+
+.website{
+  color:#25D366;
+}
+
+.whatsapp-small{
+  color:#ffd86b;
+}
+
+.cta{
+  display:block;
+  background:#25D366;
+  color:#fff;
+  text-decoration:none;
+  padding:17px;
+  border-radius:16px;
+  font-size:20px;
+  font-weight:900;
+  margin-top:22px;
+  box-shadow:0 8px 18px rgba(37,211,102,.35);
+  transition:.3s;
+}
+
+.cta:hover{
+  transform:scale(1.03);
+  background:#1ebe5d;
+}
+
+/* Floating Signup Button */
+.floating-signup{
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:50;
+  background:#ff1744;
+  color:#fff;
+  padding:12px 24px;
+  border-radius:8px;
+  font-size:18px;
+  font-weight:900;
+  border:3px solid #fff;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(255,23,68,0.6);
+  transition:.3s;
+  text-decoration:none;
+  display:inline-block;
+}
+
+.floating-signup:hover{
+  transform:translateX(-50%) scale(1.08);
+  background:#ff5722;
+  box-shadow:0 12px 25px rgba(255,23,68,0.8);
+}
+
+.trust{
+  margin-top:16px;
+  color:#ccc;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.footer{
+  margin-top:18px;
+  font-size:12px;
+  color:#aaa;
+  line-height:1.5;
+}
+
+.bonus-popup{
+  position:fixed;
+  inset:0;
+  z-index:100;
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
+  place-items:center;
+  padding:20px;
+  background:rgba(0,0,0,.78);
 }
-.card {
-  background:#222;
-  padding:30px 20px;
-  border-radius:10px;
+
+.bonus-popup[hidden]{
+  display:none;
 }
-.card h3 { color:#ff4b2b; margin-bottom:15px; }
-.card p { line-height:1.8; }
-.price { font-size:28px; margin:20px; }
-.contact { background:#222; }
-footer { background:#080808; text-align:center; padding:20px; }
-@media(max-width:600px) {
-  header { flex-direction:column; gap:15px; }
-  nav a { margin:8px; }
-  .hero h1 { font-size:38px; }
+
+.bonus-dialog{
+  position:relative;
+  width:min(100%,420px);
+  padding:34px 24px 28px;
+  border:2px solid #d4af37;
+  border-radius:16px;
+  background:linear-gradient(145deg,#24210f,#111218 70%);
+  text-align:center;
+  box-shadow:0 18px 60px rgba(0,0,0,.65);
+  animation:popup-enter .24s ease-out;
+}
+
+.bonus-close{
+  position:absolute;
+  top:8px;
+  right:12px;
+  border:0;
+  background:transparent;
+  color:#ddd;
+  font-size:28px;
+  line-height:1;
+  cursor:pointer;
+}
+
+.bonus-dialog h2{
+  margin-bottom:10px;
+  color:#ffd86b;
+  font-size:30px;
+}
+
+.bonus-dialog p{
+  margin-bottom:22px;
+  color:#eee;
+  line-height:1.5;
+}
+
+.bonus-claim{
+  display:block;
+  padding:14px 18px;
+  border-radius:8px;
+  background:#25D366;
+  color:#fff;
+  font-size:17px;
+  font-weight:800;
+  text-decoration:none;
+}
+
+.bonus-claim:hover{
+  background:#1ebe5d;
+}
+
+@keyframes popup-enter{
+  from{opacity:0;transform:translateY(10px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .bonus-dialog{animation:none}
+}
+
+@media(max-width:768px){
+  .container{
+    flex-direction:column-reverse;
+  }
+
+  .demo,
+  .right{
+    width:100%;
+  }
+
+  iframe{
+    height:500px;
+  }
+
+  .right{
+    padding:20px;
+  }
+}
+
+@media(max-width:480px){
+  h1{
+    font-size:28px;
+  }
+
+  .sub{
+    font-size:16px;
+  }
+
+  .feature{
+    font-size:16px;
+    padding:12px;
+  }
+
+  .signup-btn{
+    font-size:14px;
+    padding:8px 13px;
+  }
+
+  .cta{
+    font-size:18px;
+    padding:15px;
+  }
+
+  .website-row{
+    flex-direction:column;
+    gap:8px;
+  }
 }
 </style>
+
 </head>
+
 <body>
 
-<header>
-  <div class="logo">POWERFIT</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#services">Services</a>
-    <a href="#plans">Plans</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<div class="hero" id="home">
-  <div>
-    <h1>BUILD YOUR <span>BODY</span><br>BUILD YOUR FUTURE</h1>
-    <p>Train hard. Stay strong. Achieve your fitness goals.</p>
-    <a href="#plans" class="btn">Join Our Gym</a>
+<div class="bonus-popup" id="bonusPopup" role="dialog" aria-modal="true" aria-labelledby="bonusTitle">
+  <div class="bonus-dialog">
+    <button class="bonus-close" id="bonusClose" type="button" aria-label="Close bonus popup">&times;</button>
+    <h2 id="bonusTitle">Claim 10% Bonus</h2>
+    <p>Sign up now and get started with the deposit bonus.</p>
+    <a class="bonus-claim" href="http://www.multicric.com/?code=266ice">🔥 Claim Bonus &amp; Sign Up</a>
   </div>
 </div>
 
-<section id="services">
-  <h2>Our Services</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Weight Training</h3>
-      <p>Build strength and muscle with professional equipment.</p>
-    </div>
-    <div class="card">
-      <h3>Cardio</h3>
-      <p>Improve stamina and overall fitness.</p>
-    </div>
-    <div class="card">
-      <h3>Personal Training</h3>
-      <p>Get expert guidance from professional trainers.</p>
-    </div>
+<div class="container">
+
+  <div class="demo">
+    <a href="http://www.multicric.com/?code=266ice" target="_blank" rel="noopener noreferrer" class="floating-signup">🔥 CLICK ON SIGNUP 🔥</a>
+    <iframe src="http://www.multicric.com/?code=266ice"></iframe>
   </div>
-</section>
 
-<section id="plans">
-  <h2>Membership Plans</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Basic</h3>
-      <div class="price">AED 99</div>
-      <p>Gym Access</p>
-      <p>Basic Equipment</p>
-      <br><a href="#contact" class="btn">Join Now</a>
+  <div class="right">
+    <div class="box">
+
+  <div class="badge">AUTO WEBSITE</div>
+
+  <h1>Get Your ID Now</h1>
+
+  <p class="sub">
+    Fast auto website service with easy deposit support.
+    New users can start quickly through WhatsApp.
+  </p>
+
+  <div class="features">
+
+    <div class="feature">
+      Minimum Deposit: <span>₹100 Only</span>
     </div>
-    <div class="card">
-      <h3>Premium</h3>
-      <div class="price">AED 199</div>
-      <p>Full Gym Access</p>
-      <p>Personal Trainer</p>
-      <br><a href="#contact" class="btn">Join Now</a>
+
+    <div class="feature">
+      Welcome Bonus: <span>10%</span>
     </div>
-    <div class="card">
-      <h3>VIP</h3>
-      <div class="price">AED 299</div>
-      <p>All Premium Features</p>
-      <p>Personal Training</p>
-      <br><a href="#contact" class="btn">Join Now</a>
+
+    <div class="feature">
+      Auto Website Support:
+      <a
+        class="signup-btn"
+        href="http://www.multicric.com/?code=266ice"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Click on Signup
+      </a>
     </div>
+
+    <div class="feature">
+      Quick Help:
+      <span>Deposit &amp; Withdrawal Support</span>
+    </div>
+
   </div>
-</section>
 
-<section class="contact" id="contact">
-  <h2>Contact Us</h2>
-  <p>Ready to start your fitness journey?</p>
-  <p>Email: info@powerfit.com</p>
-  <p>Phone: +971 50 000 0000</p>
-</section>
+  <div class="website-row">
 
-<footer>
-  <p>© 2026 PowerFit Gym. All Rights Reserved.</p>
-</footer>
+    <a
+      class="website"
+      href="http://www.multicric.com/?code=266ice"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      🌐 http://www.multicric.com/?code=266ice
+    </a>
+
+    <a
+      class="whatsapp-small"
+      href="https://wa.me/+447763104588"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      💬 WhatsApp
+    </a>
+
+  </div>
+
+  <a
+    class="cta"
+    href="https://wa.me/+447763104588?text=Hello%20I%20want%20new%20multicric%20ID"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    📲 WhatsApp Now
+  </a>
+
+  <p class="trust">
+    ✅ Trusted multicric Support<br>
+    ✅ Simple Process<br>
+    ✅ Fast Response
+  </p>
+
+  <div class="footer">
+    18+ Only | Play Responsibly | Follow Your Local Laws | T&amp;C Apply
+  </div>
+
+</div>
+
+  </div>
+
+</div>
+
+<script>
+const bonusPopup = document.getElementById('bonusPopup');
+const bonusClose = document.getElementById('bonusClose');
+
+function closeBonusPopup(){
+  bonusPopup.hidden = true;
+}
+
+bonusClose.addEventListener('click', closeBonusPopup);
+bonusPopup.addEventListener('click', (event) => {
+  if(event.target === bonusPopup) closeBonusPopup();
+});
+document.addEventListener('keydown', (event) => {
+  if(event.key === 'Escape') closeBonusPopup();
+});
+</script>
 
 </body>
 </html>
