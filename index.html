@@ -30,12 +30,12 @@ body {
     padding: 32px 25px;
     text-align: center;
     color: white;
-    box-shadow: 0 0 15px rgba(218, 180, 58, 0.12);
+    box-shadow: 0 0 15px rgba(218,180,58,.12);
 }
 
 .tag {
     display: inline-block;
-    background: linear-gradient(90deg, #e6c34b, #cda52e);
+    background: linear-gradient(90deg,#e6c34b,#cda52e);
     color: #111;
     padding: 13px 25px;
     border-radius: 40px;
@@ -57,7 +57,7 @@ h1 {
 }
 
 .info {
-    background: linear-gradient(110deg, #1d1d1c, #30260d);
+    background: linear-gradient(110deg,#1d1d1c,#30260d);
     border: 1px solid #78652b;
     border-radius: 18px;
     padding: 17px 10px;
@@ -84,6 +84,7 @@ h1 {
     margin-top: 10px;
     font-size: 20px;
     font-weight: bold;
+    text-decoration: none;
 }
 
 .whatsapp {
@@ -96,20 +97,18 @@ h1 {
     font-size: 25px;
     font-weight: bold;
     margin-top: 25px;
+    text-decoration: none;
+    box-shadow: 0 5px 18px rgba(32,209,102,.25);
 }
 
-@media(max-width: 400px) {
-    h1 {
-        font-size: 34px;
-    }
+.whatsapp:hover {
+    background: #19b958;
+}
 
-    .subtitle {
-        font-size: 18px;
-    }
-
-    .info {
-        font-size: 18px;
-    }
+@media(max-width:400px) {
+    h1 { font-size: 34px; }
+    .subtitle { font-size: 18px; }
+    .info { font-size: 18px; }
 }
 </style>
 </head>
@@ -140,7 +139,12 @@ h1 {
 
     <div class="info support">
         Auto Website Support:
-        <div class="signup">Click on Signup</div>
+        <br>
+        <a class="signup"
+           href="https://wa.me/447763104588"
+           target="_blank">
+           Click on Signup
+        </a>
     </div>
 
     <div class="info">
@@ -149,6 +153,12 @@ h1 {
             Deposit &amp; Withdrawal Support
         </span>
     </div>
+
+    <a class="whatsapp"
+       href="https://wa.me/447763104588"
+       target="_blank">
+       📱 WhatsApp Now
+    </a>
 
 </div>
 
